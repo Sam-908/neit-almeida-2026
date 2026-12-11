@@ -16,3 +16,31 @@ var level = new GameObject();
 var sword = new GameObject();
 var bad = new GameObject();
 var wall = [];
+
+var states = "title"
+
+  // Home screen buttons
+    if (states === "title") {
+        // START GAME button
+        if (
+            mouseX >= centerX - 110 &&
+            mouseX <= centerX + 110 &&
+            mouseY >= canvas.height / 2 + 90 &&
+            mouseY <= canvas.height / 2 + 150
+        ) {
+            startGame();
+            //return;
+        }
+
+    }
+
+    // Restart buttons on the game-over and win screens
+    if (
+        (states === "over" || states === "win") &&
+        mouseX >= centerX - 100 &&
+        mouseX <= centerX + 100 &&
+        mouseY >= canvas.height / 2 + 100 &&
+        mouseY <= canvas.height / 2 + 180
+    ) {
+        startGame();
+    };
