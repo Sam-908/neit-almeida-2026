@@ -1,11 +1,11 @@
 class GameObject
 {
-    constructor(_id=`#default`)
+    constructor(_id=`#chicken`)
     {     
     /*Object properties (or attributes)*/
     //object position
-     this.x=c.width/2;
-     this.y=c.height/2;
+     this.x=canvas.width/2;
+     this.y=canvas.height/2;
      //object angle
      this.angle = 0;
      //object dimensions
@@ -14,8 +14,6 @@ class GameObject
      //object velocity
      this.vx=0;
      this.vy=0;
-    //object color
-     this.color = `hotpink`
     //jump boolean
     this.canJump = false;
     this.world = {x:0, y:0}
@@ -35,7 +33,8 @@ class GameObject
         this.img.sx=0
         this.img.sy=0
         this.img.sw=this.img.src.width
-        this.img.sh=this.img.src.height 
+        this.img.sh=this.img.src.height   
+     
     }
 
     setImage(_id)
@@ -89,21 +88,21 @@ class GameObject
     }
 
     //Each function below returns a sides of this object's bounding box
-    top()
+     top()
     {
-        return {x:this.x, y:this.y - this.h/2, world:this.world};
+        return {x:this.x, y:this.y - this.h/2};
     }
     bottom()
     {
-        return {x:this.x, y:this.y + this.h/2, world:this.world};
+        return {x:this.x, y:this.y + this.h/2};
     }
     left()
     {
-        return {x:this.x - this.w/2, y:this.y, world:this.world};
+        return {x:this.x - this.w/2, y:this.y};
     }
     right()
     {
-        return {x:this.x + this.w/2, y:this.y, world:this.world};
+        return {x:this.x + this.w/2, y:this.y};
     }
 
     /*-------Collision Function ----------------
@@ -127,10 +126,10 @@ class GameObject
     isOverPoint(_point)
     {
         if(
-            this.top().y+this.world.y < _point.y+_point.world.y &&
-            this.bottom().y+this.world.y > _point.y+_point.world.y &&
-            this.left().x+this.world.x < _point.x+_point.world.y &&
-            this.right().x+this.world.x > _point.x+_point.world.y
+            this.top().y+this.world.y < _point.y &&
+            this.bottom().y+this.world.y > _point.y &&
+            this.left().x+this.world.x < _point.x &&
+            this.right().x+this.world.x > _point.x
         )
         {
             return true
